@@ -26,6 +26,14 @@ KmT("<C-j>", "<C-\\><C-n><C-w>j")
 KmT("<C-k>", "<C-\\><C-n><C-w>k")
 KmT("<C-l>", "<C-\\><C-n><C-w>l")
 
+-- MULTICURSOR
+-- clear multicursors (replaces built-in CTRL-L, which is remapped to <C-w>l)
+vim.keymap.set("n", "<Esc>", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  vim.o.hlsearch = false
+end, { desc = "Clear multicursors + search highlight" })
+
 -- PANE RESIZING (disabled: C-Left/C-Right now used by tmux for tab nav)
 -- KmN("<C-Up>", ":call BarUp(2)<cr>")
 -- KmN("<C-Down>", ":call BarDown(2)<cr>")
