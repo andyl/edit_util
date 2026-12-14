@@ -24,7 +24,7 @@ local opts1 =  {
     { "gtr", ":TableModeRealign<cr>", desc = "Realign" },
     { "gtt", ":TableModeToggle<cr>",  desc = "Toggle"  },
 
-    { "gx", "<Cmd>call jobstart(['xdg-open', expand('<cfile>')], {'detach': v:true})<CR>", desc = "Open URL in browser" },
+    { "gx", function() require("user.util.stl").gx() end, desc = "Open URL / STL file" },
 
   }
 

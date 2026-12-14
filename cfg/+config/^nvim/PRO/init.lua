@@ -20,3 +20,4 @@ require "user.key"           -- keymap setup
 require "user.debug"         -- dap configuration
 require "user.conf"          -- filetype detection and customization
 require "user.util.pdf"      -- :PdfOpen command (SSH-aware)
+require "user.util.stl"      -- open STL files: gx, ctrl-click, hover underline
