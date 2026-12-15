@@ -41,6 +41,28 @@ vo.clipboard      = "unnamedplus"           -- allows neovim to access the syste
 -- Neovim forces 0 while noice is attached; a value of 1 here resurfaces as a
 -- blank line below the statusline whenever noice detaches or isn't loaded yet.
 vo.cmdheight      = 0
+
+-- Keep cmdheight pinned at 0. Neovim hands the rows freed by shrinking the
+-- bottom window (:resize, CTRL-W -, toggleterm, plugin layouts, cramped
+-- narrow screens) to the cmdline, without firing OptionSet. Each extra row
+-- shows up as a blank line below the statusline. Reclaim it whenever window
+-- sizes or the layout change, or anything sets the option directly.
+local function pin_cmdheight()
+  if vim.o.cmdheight ~= 0 then vim.o.cmdheight = 0 end
+end
+local ch_group = vim.api.nvim_create_augroup("UserPinCmdheight", { clear = true })
+vim.api.nvim_create_autocmd(
+  { "WinResized", "VimResized", "WinNew", "TabEnter", "UIEnter", "VimEnter" },
+  { group = ch_group, callback = pin_cmdheight }
+)
+vim.api.nvim_create_autocmd({ "WinClosed", "OptionSet" }, {
+  group    = ch_group,
+  pattern  = { "*" },
+  callback = function(ev)
+    if ev.event == "OptionSet" and ev.match ~= "cmdheight" then return end
+    vim.schedule(pin_cmdheight) -- after the layout/option change settles
+  end,
+})
 vo.completeopt    = {"menuone", "noselect"} -- mostly just for cmp
 vo.conceallevel   = 0                       -- so that `` is visible in markdown files
 vo.fileencoding   = "utf-8"                 -- the encoding written to a file
